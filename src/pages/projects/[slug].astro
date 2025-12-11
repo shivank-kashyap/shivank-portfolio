@@ -1,8 +1,19 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+
 // Load markdown modules eagerly
 const modules = import.meta.glob('../../content/projects/*.md', { eager: true });
 const projects = Object.values(modules).map((mod: any) => ({ ...(mod.frontmatter || {}), Content: mod.default }));
+
+// Required for static builds: export all project slugs
+export function getStaticPaths() {
+  const modules = import.meta.glob('../../content/projects/*.md', { eager: true });
+  const projects = Object.values(modules).map((mod: any) => mod.frontmatter || {});
+  return projects.map((project: any) => ({
+    params: { slug: project.slug },
+  }));
+}
+
 const { slug } = Astro.params;
 const project = projects.find(p => p.slug === slug);
 if (!project) {
