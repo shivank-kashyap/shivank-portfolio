@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "daily-routine-management",
+    "title": "Daily Routine Management",
+    "short": "AI-powered platform helping children with special needs manage routines and connect with parents and doctors.",
+    "details": "Designed an AI-powered platform to assist children with special needs: schedule management, caregiver notifications, and secure data sharing with doctors and parents. Technologies: Python, Flask, React, simple ML models.",
+    "tags": ["Python", "Flask", "React", "AI"],
+    "emoji": "📅"
+  },
+  {
+    "slug": "smart-allocation-engine",
+    "title": "Smart Allocation Engine for PM Internship Scheme",
+    "short": "AI-driven engine connecting internship seekers with companies using rule-based and data-driven models.",
+    "details": "Built an AI-driven matching engine combining rule-based filters and ML ranking to allocate internship positions. Implemented evaluation dashboards and a simple admin UI. Technologies: Python, Pandas, Scikit-learn.",
+    "tags": ["Python", "ML", "Data", "Dashboard"],
+    "emoji": "🎯"
+  }
+]

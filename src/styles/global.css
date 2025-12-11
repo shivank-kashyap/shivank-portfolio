@@ -1,0 +1,78 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Unbounded:wght@300;400;600;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+	--accent: #7c3aed; /* fallback */
+	--bg-1: linear-gradient(120deg, rgba(124,58,237,0.08), rgba(255,110,199,0.04));
+}
+
+
+html,body{height:100%}
+body{font-family:Unbounded, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:#070712;color:#e6eef8}
+/* subtle overlay blobs remain behind content */
+body::before{content:'';position:fixed;inset:0;z-index:-20;background:radial-gradient( circle at 10% 20%, rgba(124,58,237,0.08), transparent 12% ), radial-gradient( circle at 90% 80%, rgba(255,110,199,0.06), transparent 14% );}
+
+.container{max-width:80rem;margin-inline:auto;padding:1.25rem}
+
+.logo img{width:48px;height:48px;object-fit:contain}
+
+/* Animated neon background blobs */
+.anime-bg {
+	position:fixed;inset:0;z-index:-10;pointer-events:none;background:transparent;overflow:hidden;width:100%;height:100vh;
+}
+.anime-blob {
+	position:absolute;border-radius:50%;filter:blur(60px);opacity:0.85;mix-blend-mode:screen;animation:float 12s ease-in-out infinite;
+}
+.anime-blob.b1{width:520px;height:520px;left:-10%;top:-10%;background:radial-gradient(circle,rgba(124,58,237,0.18),transparent 40%);animation-duration:18s}
+.anime-blob.b2{width:420px;height:420px;right:-8%;bottom:-6%;background:radial-gradient(circle,rgba(255,110,199,0.14),transparent 40%);animation-duration:14s}
+.anime-blob.b3{width:320px;height:320px;left:30%;bottom:-12%;background:radial-gradient(circle,rgba(0,245,212,0.14),transparent 40%);animation-duration:20s}
+
+@keyframes float{0%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.03)}100%{transform:translateY(0) scale(1)}}
+
+/* Hero styling */
+.hero-title{font-family:"Press Start 2P", monospace;letter-spacing:0.02em;color:var(--accent);font-weight:800}
+.hero-sub{font-size:1.05rem;color:rgba(230,238,248,0.9);line-height:1.5}
+
+/* Neon button */
+.btn-neon{background:linear-gradient(90deg,#ff6ec7,#7c3aed);color:white;padding:.6rem 1rem;border-radius:0.5rem;box-shadow:0 12px 42px rgba(124,58,237,0.22), 0 0 18px rgba(255,110,199,0.12);}
+.btn-outline{border:1px solid rgba(255,255,255,0.06);background:transparent;color:rgba(230,238,248,0.9)}
+
+/* Card tilt effect */
+.card-tilt{transition:transform .25s ease, box-shadow .25s ease;background:rgba(15,23,42,0.4);border:1px solid rgba(255,255,255,0.08);padding:1rem;backdrop-filter:blur(2px)}
+.card-tilt:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 30px 60px rgba(2,6,23,0.45)}
+
+/* Tech badge styles */
+.tech-badge{display:inline-block;background:linear-gradient(90deg, rgba(255,110,199,0.15), rgba(124,58,237,0.15));border:1px solid rgba(255,110,199,0.3);color:#ffb3e6;padding:0.25rem 0.75rem;border-radius:20px;font-size:0.8rem;font-weight:500}
+
+/* Project card emoji */
+.proj-emoji{font-size:2rem;margin-bottom:0.5rem}
+
+/* Responsive helpers for small screens */
+@media (max-width: 640px) {
+	.container{padding:1rem}
+	.hero-title{font-size:1.5rem}
+	.hero-sub{font-size:0.98rem}
+	.card-tilt{padding:0.75rem}
+}
+
+/* Headings & typography weights */
+h1{font-weight:800}
+h2{font-weight:700}
+h3{font-weight:600}
+
+/* Project card image responsive */
+.proj-img-mobile{width:100%;height:auto;border-radius:8px}
+.proj-img-desktop{width:112px;height:112px;object-fit:cover;border-radius:8px}
+
+/* Markdown content styles */
+.prose img{border-radius:8px}
+
+/* Ensure links and headings are visible on dark background */
+h1,h2,h3,h4{color:#f8fafc}
+a{color:#ffb3e6}
+.text-muted{color:rgba(230,238,248,0.7)}
+

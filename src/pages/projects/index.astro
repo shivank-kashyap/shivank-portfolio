@@ -1,0 +1,46 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// Load all markdown project files from content using Astro's glob import
+const modules = import.meta.glob('../../content/projects/*.md', { eager: true });
+const projects = Object.values(modules).map((mod: any) => ({ ...(mod.frontmatter || {}), Content: mod.default }));
+---
+<Layout>
+  <h1 class="text-4xl md:text-5xl font-extrabold hero-title">Projects</h1>
+  <p class="mt-3 text-muted hero-sub">A selection of projects showcasing design, data and engineering work.</p>
+
+  <div class="mt-6 grid md:grid-cols-2 gap-6">
+    {projects.map(project => (
+      <article class="rounded-lg card-tilt overflow-hidden">
+        <div class="flex flex-col md:flex-row gap-4 items-start">
+          <div>
+            <div class="proj-emoji">{project.emoji}</div>
+            {project.image ? (
+              <img src={project.image} alt={`${project.title} image`} class="proj-img-mobile md:proj-img-desktop shadow" />
+            ) : null}
+          </div>
+
+          <div class="flex-1">
+            <h3 class="font-semibold text-xl">{project.title}</h3>
+            <p class="mt-2 text-muted">{project.short}</p>
+
+            {project.tags && project.tags.length > 0 && (
+              <div class="mt-3 flex flex-wrap gap-2">
+                {project.tags.map((tag: string) => (
+                  <span class="tech-badge">{tag}</span>
+                ))}
+              </div>
+            )}
+
+            <div class="mt-4 flex gap-3 items-center">
+              {project.repo ? <a class="text-sm text-slate-300/90 hover:text-anime-pink hover:underline" href={project.repo} target="_blank" rel="noopener">📦 Repo</a> : null}
+              {project.demo ? <a class="text-sm text-anime-pink hover:underline" href={project.demo} target="_blank" rel="noopener">🎮 Demo</a> : null}
+              <a class="ml-auto text-anime-pink hover:underline font-semibold" href={`/projects/${project.slug}`}>Explore →</a>
+            </div>
+            <div class="mt-3 text-xs text-slate-400">{project.date}</div>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</Layout>

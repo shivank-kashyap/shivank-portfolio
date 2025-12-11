@@ -1,0 +1,35 @@
+---
+import Layout from '../../layouts/Layout.astro';
+// Load markdown modules eagerly
+const modules = import.meta.glob('../../content/projects/*.md', { eager: true });
+const projects = Object.values(modules).map((mod: any) => ({ ...(mod.frontmatter || {}), Content: mod.default }));
+const { slug } = Astro.params;
+const project = projects.find(p => p.slug === slug);
+if (!project) {
+  Astro.response.status = 404;
+}
+---
+<Layout>
+  {project ? (
+    <>
+      <h1 class="text-3xl font-semibold">{project.title}</h1>
+      {project.image ? <img src={project.image} alt={`${project.title} image`} class="mt-4 w-full max-w-xl rounded shadow" /> : null}
+      <div class="mt-4 text-slate-700">
+        {project.Content ? <project.Content /> : <p>{project.details}</p>}
+      </div>
+      <div class="mt-6">
+        {project.repo ? <a class="mr-4 text-slate-700" href={project.repo} target="_blank" rel="noopener">Repository</a> : null}
+        {project.demo ? <a class="text-violet-600" href={project.demo} target="_blank" rel="noopener">Live demo</a> : null}
+      </div>
+      <div class="mt-6">
+        <a class="text-violet-600" href="/projects">← Back to projects</a>
+      </div>
+    </>
+  ) : (
+    <div>
+      <h2 class="text-2xl font-semibold">Project not found</h2>
+      <p class="mt-2 text-slate-600">The project you requested does not exist.</p>
+      <a class="mt-3 inline-block text-violet-600" href="/projects">Back to projects</a>
+    </div>
+  )}
+</Layout>

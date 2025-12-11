@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+  <h1 class="text-4xl md:text-5xl font-extrabold hero-title">Contact</h1>
+  <p class="mt-3 text-muted hero-sub">I'd love to hear about opportunities, collaborations or questions. Use any of the methods below.</p>
+
+  <div class="mt-6 grid md:grid-cols-2 gap-6">
+    <div>
+      <h2 class="font-semibold">Contact Info</h2>
+      <ul class="mt-3 text-slate-300">
+        <li><strong>Email:</strong> <a class="text-anime-pink hover:underline" href="mailto:kasyapshivank@gmail.com">kasyapshivank@gmail.com</a></li>
+        <li class="mt-2"><strong>Phone:</strong> <a class="hover:underline text-slate-300" href="tel:+919798332722">+91 9798332722</a></li>
+        <li class="mt-2"><strong>LinkedIn:</strong> <a class="text-anime-pink hover:underline" href="https://linkedin.com/in/shivank-kashyap-jha" target="_blank" rel="noopener">linkedin.com/in/shivank-kashyap-jha</a></li>
+      </ul>
+
+      <div class="mt-6">
+        <h3 class="font-semibold">Social</h3>
+        <p class="mt-2 text-slate-400">You can also find me on GitHub and Discord — links available on my profile.</p>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="font-semibold">Send a message</h2>
+      <p class="mt-2 text-slate-400">Quick message — this will open your email client. For production, replace the form action with a form service (Netlify Forms, Formspree, etc.).</p>
+
+      <form class="mt-4 space-y-3" method="post" action="mailto:kasyapshivank@gmail.com" enctype="text/plain">
+        <div>
+          <label class="text-sm text-slate-300">Name</label>
+          <input class="w-full mt-1 p-2 rounded bg-white/5 border border-white/6 text-slate-200" name="name" />
+        </div>
+        <div>
+          <label class="text-sm text-slate-300">Email</label>
+          <input class="w-full mt-1 p-2 rounded bg-white/5 border border-white/6 text-slate-200" name="email" />
+        </div>
+        <div>
+          <label class="text-sm text-slate-300">Message</label>
+          <textarea class="w-full mt-1 p-2 rounded bg-white/5 border border-white/6 text-slate-200" name="message" rows="4"></textarea>
+        </div>
+        <div>
+          <button type="submit" class="btn-neon">Send message</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</Layout>
